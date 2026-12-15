@@ -1,0 +1,45 @@
+<svg width="111" height="111" viewBox="0 0 111 111" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g filter="url(#filter0_gf_29_1887)">
+<rect x="35.001" y="37.1905" width="71.5489" height="69.3596" fill="#FDE047" stroke-width="0.7" stroke="black"/>
+<path d="M4 4H76.7011L106.9 36.8404H33.0804L4 4Z" fill="#FDE047"/>
+<mask id="stroke0_29_1887" fill="white">
+<path d="M4 4H76.7011L106.9 36.8404H33.0804L4 4Z"/>
+</mask>
+<path d="M4 4H76.7011L106.9 36.8404H33.0804L4 4Z" stroke-width="1.4" stroke="black" mask="url(#stroke0_29_1887)"/>
+<path d="M4 4L34.6511 36.8404V106.9L4 80.6277V4Z" fill="#FDE047"/>
+<mask id="stroke1_29_1887" fill="white">
+<path d="M4 4L34.6511 36.8404V106.9L4 80.6277V4Z"/>
+</mask>
+<path d="M4 4L34.6511 36.8404V106.9L4 80.6277V4Z" stroke-width="1.4" stroke="black" mask="url(#stroke1_29_1887)"/>
+<circle cx="57.6393" cy="53.2607" r="7.31277" fill="black" stroke-width="0.7" stroke="#F02C8C"/>
+<circle cx="83.9117" cy="53.2607" r="7.31277" fill="black" stroke-width="0.7" stroke="#F02C8C"/>
+<circle cx="83.9117" cy="72.9649" r="7.31277" fill="black" stroke-width="0.7" stroke="#F02C8C"/>
+<circle cx="57.6393" cy="72.9649" r="7.31277" fill="black" stroke-width="0.7" stroke="#F02C8C"/>
+<circle cx="57.6393" cy="92.6692" r="7.31277" fill="black" stroke-width="0.7" stroke="#F02C8C"/>
+<circle cx="83.9117" cy="92.6692" r="7.31277" fill="black" stroke-width="0.7" stroke="#F02C8C"/>
+<use xlink:href="#stroke2_29_1887" fill="black"/>
+<use xlink:href="#stroke3_29_1887" fill="black"/>
+<use xlink:href="#stroke4_29_1887" fill="black"/>
+<mask id="stroke5_29_1887" fill="white">
+<use xlink:href="#stroke2_29_1887"/>
+<use xlink:href="#stroke3_29_1887"/>
+<use xlink:href="#stroke4_29_1887"/>
+</mask>
+<path d="M24.7989 59.8949C24.7989 64.1269 22.1033 67.5577 18.7781 67.5577C15.453 67.5577 12.7574 64.1269 12.7574 59.8949C12.7574 55.6629 15.453 52.2321 18.7781 52.2321C22.1033 52.2321 24.7989 55.6629 24.7989 59.8949ZM47.9578 15.3959C49.9425 19.1337 48.7099 23.6726 45.2045 25.5339C41.6992 27.3953 37.2487 25.8741 35.2639 22.1364C33.2792 18.3986 34.5118 13.8596 38.0171 11.9983C41.5224 10.137 45.973 11.6581 47.9578 15.3959ZM74.8532 14.1745C76.838 17.9123 75.5535 22.4788 71.9843 24.374C68.415 26.2693 63.9126 24.7757 61.9279 21.0379C59.9431 17.3002 61.2276 12.7337 64.7968 10.8384C68.3661 8.94316 72.8685 10.4368 74.8532 14.1745Z" stroke-width="1.4" stroke="#F02C8C" mask="url(#stroke5_29_1887)"/>
+</g>
+<defs>
+<filter id="filter0_gf_29_1887" x="0" y="0" width="110.9" height="110.9" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.25 0.25" numOctaves="3" seed="5176" />
+<feDisplacementMap in="shape" scale="8" xChannelSelector="R" yChannelSelector="G" result="displacedImage" width="100%" height="100%" />
+<feMerge result="effect1_texture_29_1887">
+<feMergeNode in="displacedImage"/>
+</feMerge>
+<feGaussianBlur stdDeviation="2" result="effect2_foregroundBlur_29_1887"/>
+</filter>
+<path id="stroke2_29_1887" d="M24.7989 59.8949C24.7989 64.1269 22.1033 67.5577 18.7781 67.5577C15.453 67.5577 12.7574 64.1269 12.7574 59.8949C12.7574 55.6629 15.453 52.2321 18.7781 52.2321C22.1033 52.2321 24.7989 55.6629 24.7989 59.8949Z"/>
+<path id="stroke3_29_1887" d="M47.9578 15.3959C49.9425 19.1337 48.7099 23.6726 45.2045 25.5339C41.6992 27.3953 37.2487 25.8741 35.2639 22.1364C33.2792 18.3986 34.5118 13.8596 38.0171 11.9983C41.5224 10.137 45.973 11.6581 47.9578 15.3959Z"/>
+<path id="stroke4_29_1887" d="M74.8532 14.1745C76.838 17.9123 75.5535 22.4788 71.9843 24.374C68.415 26.2693 63.9126 24.7757 61.9279 21.0379C59.9431 17.3002 61.2276 12.7337 64.7968 10.8384C68.3661 8.94316 72.8685 10.4368 74.8532 14.1745Z"/>
+</defs>
+</svg>
