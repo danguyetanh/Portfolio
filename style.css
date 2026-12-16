@@ -1,5 +1,10 @@
-@font-face{font-family:"CMU Typewriter Text Variable Width";font-style:normal;font-weight:100 900;font-display:swap;src:url("fonts/cmu-typewriter-text-variable-width-500-roman.woff2") format("woff2")}
-@font-face{font-family:"CMU Typewriter Text Variable Width";font-style:italic;font-weight:100 900;font-display:swap;src:url("fonts/cmu-typewriter-text-variable-width-500-italic.woff2") format("woff2")}
+@font-face{
+  font-family:"CMU Typewriter Text Variable Width";
+  src:url("assets/cmunvt.ttf") format("truetype");
+  font-weight:100 900;
+  font-style:normal;
+  font-display:swap;
+}
 
 :root{
   --paper:#fdfdfd;

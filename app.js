@@ -1,14 +1,18 @@
-/* Angie Ngo portfolio: behaviour measured from the Figma prototype recording.
-   - Pages cross-dissolve (about half a second)
-   - Logo hover: signature becomes pink dots
-   - Nav / intro / "More Info!" hover: pink, letters jump to different sizes
-   - Stickers: soft idle image swaps to a crisp hover image
-   - Works: horizontal gallery, pink panel replays its dice animation each time it scrolls into view
-   - "More Info!" slides a page up over Works, "Close" slides it back down            */
 (() => {
   "use strict";
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  let current = null;                       // which page is showing (declared first so nothing reads it too early)
+  const stub = () => document.createElement("div");  // stands in for any section your HTML does not have
+
+  /* ---------- missing-image helper: tries other file types for the logo, and tells you in the console ---------- */
+  addEventListener("error", e => {
+    const im = e.target;
+    if (!im || im.tagName !== "IMG") return;
+    const exts = (im.dataset.altExt || "").split(" ").filter(Boolean);
+    if (exts.length) { const base = im.getAttribute("src").replace(/\.[a-zA-Z0-9]+$/, ""); im.dataset.altExt = exts.slice(1).join(" "); im.src = `${base}.${exts[0]}`; return; }
+    console.warn("Image not found:", im.getAttribute("src"), "(check the file name and folder in README.md)");
+  }, true);
 
   /* ---------- logo dots (positions measured from the recording, as fractions of the logo box) ---------- */
   const DOTS = [[.02,.92],[.27,.18],[.61,.01],[.88,.16],[.39,.80],[.47,.70],[.55,.81],[.68,.73],[.88,.60],[.98,.75]];
@@ -39,7 +43,7 @@
   $$(".about .col").forEach(col => [...col.children].forEach((c, i) => c.style.setProperty("--i", i)));
 
   /* ---------- works gallery ---------- */
-  const rail = $("#rail");
+  const rail = $("#rail") || stub();
   // vertical wheel scrolls sideways, smoothly
   let target = 0, raf = 0;
   const loop = () => {
@@ -74,15 +78,14 @@
 
   // pink panel: restart the dice animation every time at least half of it is on screen
   const roll = $("#roll");
-  new IntersectionObserver(([en]) => {
+  if (roll) new IntersectionObserver(([en]) => {
     if (en.intersectionRatio > .5) { roll.classList.remove("play"); void roll.offsetWidth; roll.classList.add("play"); }
     else roll.classList.remove("play");
   }, { root: rail, threshold: [0, .5] }).observe(roll);
 
   /* ---------- router ---------- */
   const views = Object.fromEntries($$(".view").map(v => [v.dataset.view, v]));
-  const info = $("#info");
-  let current = null;
+  const info = $("#info") || stub();
 
   function route() {
     const h = location.hash.replace(/^#\/?/, "");
@@ -92,11 +95,13 @@
 
     if (name !== current) {
       Object.entries(views).forEach(([k, v]) => v.classList.toggle("on", k === name));
+      if (!views[name] && views.home) views.home.classList.add("on");
       if (name === "works") { rail.scrollLeft = 0; target = 0; }
       current = name;
     }
+    document.body.dataset.page = name;
     $$("[data-nav]").forEach(l => l.classList.toggle("on", l.dataset.nav === name));
-    views.works.classList.toggle("pushed", open);
+    if (views.works) views.works.classList.toggle("pushed", open);
     info.classList.toggle("open", open);
     info.setAttribute("aria-hidden", String(!open));
     document.title = name === "home" ? "Angie Ngo" : `${name[0].toUpperCase() + name.slice(1)}, Angie Ngo`;
