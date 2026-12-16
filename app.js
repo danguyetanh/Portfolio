@@ -86,14 +86,26 @@
     const items = [...stage.children], W = innerWidth, H = innerHeight;
     const top = Math.min(...items.map(e => e.offsetTop - (e.classList.contains("num") ? e.offsetHeight / 2 : 0)));
     const bottom = Math.max(...items.map(e => e.offsetTop + e.offsetHeight));
-    const head = Math.max(H * .15, W * .09), limit = H * .87;      // .87 = where the pink starts
+    const head = Math.max(H * .15, W * .09), limit = H * .91;      // lowest the objects may reach (bigger = lower)
     const s = Math.min(1, (limit - head) / (bottom - top));
-    const y = Math.max(head - s * top, Math.min(-H * .03, limit - s * bottom));
+    const y = Math.max(head - s * top, limit - s * bottom);
     stage.style.transform = `translate(${W * (1 - s) / 2}px, ${y}px) scale(${s})`;
   }
   addEventListener("resize", fitStage);
   $$(".stage img").forEach(i => i.addEventListener("load", fitStage));
   fitStage();
+
+  /* ---------- works: the labels span exactly the width of the first picture ---------- */
+  function fitLabels() {
+    $$(".project").forEach(p => {
+      const first = $(".panel", p), meta = $(".meta", p);
+      if (first && meta && first.offsetWidth > 50) meta.style.width = first.offsetWidth + "px";
+    });
+  }
+  addEventListener("resize", fitLabels);
+  $$(".panel img").forEach(i => i.addEventListener("load", fitLabels));
+  $$(".panel video").forEach(v => v.addEventListener("loadedmetadata", fitLabels));
+  fitLabels();
 
   /* ---------- works: each project row scrolls sideways on its own ---------- */
   const projects = $("#projects") || stub();
@@ -140,6 +152,17 @@
     lb.classList.add("open"); lb.setAttribute("aria-hidden", "false");
   });
 
+  /* ---------- archives: filters and grid / scroll switch ---------- */
+  const picked = { cat: "all", year: "all", mode: "grid" };
+  $$(".filters button").forEach(btn => btn.addEventListener("click", () => {
+    picked[btn.dataset.f] = btn.dataset.v;
+    $$(`.filters [data-f="${btn.dataset.f}"]`).forEach(o => o.setAttribute("aria-pressed", String(o === btn)));
+    $$(".item").forEach(it => it.hidden =
+      !(picked.cat === "all" || it.dataset.cat.split(" ").includes(picked.cat)) ||
+      !(picked.year === "all" || it.dataset.year === picked.year));
+    $(".grid").classList.toggle("scroll", picked.mode === "scroll");
+  }));
+
   /* ---------- router ---------- */
   const views = Object.fromEntries($$(".view").map(v => [v.dataset.view, v]));
   const info = $("#info") || stub();
@@ -156,6 +179,7 @@
       if (!views[name] && views.home) views.home.classList.add("on");
       if (name === "works") { projects.scrollTop = 0; rows.forEach(r => r.scrollLeft = 0); }
       if (name === "home") requestAnimationFrame(fitStage);
+      if (name === "works") requestAnimationFrame(fitLabels);
       current = name;
     }
     document.body.dataset.page = name;

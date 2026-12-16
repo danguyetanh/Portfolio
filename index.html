@@ -16,7 +16,7 @@
     <!-- ASSET: assets/logooriginal.png -->
     <img src="assets/logooriginal.png" alt="Anh" class="logo-img">
     <!-- hover state -->
-    <img src="assets/logodots.png" alt="" class="logo-dots" style="left:-1.28%;top:9.71%;width:101.3%">
+    <svg class="logo-dots" viewBox="0 0 264 106" aria-hidden="true"><circle cx="155.2" cy="24.9" r="6"/><circle cx="220.3" cy="35.1" r="6"/><circle cx="72.9" cy="36.9" r="6"/><circle cx="220.3" cy="66.0" r="6"/><circle cx="120.9" cy="72.9" r="6"/><circle cx="172.3" cy="74.6" r="6"/><circle cx="244.3" cy="76.3" r="6"/><circle cx="102.1" cy="79.7" r="6"/><circle cx="139.8" cy="79.7" r="6"/><circle cx="12.9" cy="88.3" r="6"/></svg>
   </a>
   <nav class="nav" aria-label="Primary">
     <a href="#/works" data-nav="works"    class="wig">Works<img class="play" src="assets/worksplay.png" alt="" style="width:104.5%;left:-4.5%;translate:0 -36.9%"></a>
@@ -41,7 +41,7 @@
   <div class="stk" style="left:71.2%; top:51.5%; width:25.4%; z-index:2" data-hover="1"><img class="a" src="assets/imseeingsthingsblur.png"><img class="b" src="assets/imseeingthingsclear.png"></div>
   <div class="stk" style="left:67.9%; top:31.3%; width:15.1%; z-index:4" data-hover="1"><img class="a" src="assets/radioblur.svg"><img class="b" src="assets/radioclear.png"></div>
   <div class="stk" style="left:73.4%; top:24.8%; width:26.7%;" data-hover="1"><img class="a" src="assets/starblur.svg"><img class="b" src="assets/starclear.png"></div>
-  <div class="stk" style="left:87.5%; top:80.6%; width:9%;" data-hover="1"><img class="a" src="assets/nonoblur.svg"><img class="b" src="assets/nonoclear.png"></div>
+  <div class="stk" style="left:87.5%; top:calc(51.5% + 17.6vw); width:9%;" data-hover="1"><img class="a" src="assets/nonoblur.svg"><img class="b" src="assets/nonoclear.png"></div>
 
   <!--numbers for objects-->
   <span class="num" style="left:4.0%;  top:71.5%; background-image:url(assets/ellipse-172.svg)">1</span>
@@ -54,7 +54,7 @@
     <span class="num" style="left:72.6%; top:30.7%; background-image:url(assets/ellipse-179.svg)">8</span>
     <span class="num" style="left:94.7%; top:33.2%; background-image:url(assets/ellipse-180.svg)">9</span>
     <span class="num" style="left:96.2%; top:49.9%; background-image:url(assets/ellipse-181.svg)">10</span>
-    <span class="num" style="left:87.3%; top:81.2%; background-image:url(assets/ellipse-182.svg)">11</span>
+    <span class="num" style="left:87.3%; top:calc(51.5% + 18.2vw); background-image:url(assets/ellipse-182.svg)">11</span>
   </div>
 
     <div class="glow"></div>
@@ -96,9 +96,113 @@
     <div class="glow"></div>
   </section>
 
-  <!-- ARCHIVES: not done yet -->
+  <!-- ARCHIVES. To add a picture, save it in assets as archive-01.jpg, archive-02.jpg, and so on. -->
   <section class="view" data-view="archives" aria-label="Archives">
-    <p class="soon">Archives are on the way.</p>
+    <div class="archive">
+      <div class="filters">
+        <div><button type="button" data-f="cat" data-v="all" aria-pressed="true"><span>All</span></button><button type="button" data-f="cat" data-v="creative" aria-pressed="false"><span>Creative Direction</span></button><button type="button" data-f="cat" data-v="design" aria-pressed="false"><span>Design Direction</span></button><button type="button" data-f="cat" data-v="art" aria-pressed="false"><span>Art Direction</span></button><button type="button" data-f="cat" data-v="photo" aria-pressed="false"><span>Photography</span></button></div>
+        <div><button type="button" data-f="year" data-v="all" aria-pressed="true"><span>All</span></button><button type="button" data-f="year" data-v="2026" aria-pressed="false"><span>2026</span></button><button type="button" data-f="year" data-v="2025" aria-pressed="false"><span>2025</span></button><button type="button" data-f="year" data-v="2024" aria-pressed="false"><span>2024</span></button></div>
+        <div><button type="button" data-f="mode" data-v="grid" aria-pressed="true"><span>Grid</span></button><button type="button" data-f="mode" data-v="scroll" aria-pressed="false"><span>Scroll</span></button></div>
+      </div>
+      <div class="grid">
+      <figure class="item" data-cat="design art" data-year="2026">
+        <div class="thumb"><img src="assets/archive-01.jpg" alt="" onerror="this.remove()"></div>
+        <figcaption><p>Project Name [2026]</p><p>Design Direction<br>Art Direction</p></figcaption>
+      </figure>
+      <figure class="item" data-cat="art photo" data-year="2026">
+        <div class="thumb"><img src="assets/archive-02.jpg" alt="" onerror="this.remove()"></div>
+        <figcaption><p>Project Name [2026]</p><p>Art Direction<br>Photography</p></figcaption>
+      </figure>
+      <figure class="item" data-cat="photo" data-year="2025">
+        <div class="thumb"><img src="assets/archive-03.jpg" alt="" onerror="this.remove()"></div>
+        <figcaption><p>Project Name [2025]</p><p>Photography</p></figcaption>
+      </figure>
+      <figure class="item" data-cat="creative design" data-year="2025">
+        <div class="thumb"><img src="assets/archive-04.jpg" alt="" onerror="this.remove()"></div>
+        <figcaption><p>Project Name [2025]</p><p>Creative Direction<br>Design Direction</p></figcaption>
+      </figure>
+      <figure class="item" data-cat="design art" data-year="2025">
+        <div class="thumb"><img src="assets/archive-05.jpg" alt="" onerror="this.remove()"></div>
+        <figcaption><p>Project Name [2025]</p><p>Design Direction<br>Art Direction</p></figcaption>
+      </figure>
+      <figure class="item" data-cat="art" data-year="2024">
+        <div class="thumb"><img src="assets/archive-06.jpg" alt="" onerror="this.remove()"></div>
+        <figcaption><p>Project Name [2024]</p><p>Art Direction</p></figcaption>
+      </figure>
+      <figure class="item" data-cat="photo creative" data-year="2024">
+        <div class="thumb"><img src="assets/archive-07.jpg" alt="" onerror="this.remove()"></div>
+        <figcaption><p>Project Name [2024]</p><p>Photography<br>Creative Direction</p></figcaption>
+      </figure>
+      <figure class="item" data-cat="creative design" data-year="2024">
+        <div class="thumb"><img src="assets/archive-08.jpg" alt="" onerror="this.remove()"></div>
+        <figcaption><p>Project Name [2024]</p><p>Creative Direction<br>Design Direction</p></figcaption>
+      </figure>
+      <figure class="item" data-cat="design" data-year="2026">
+        <div class="thumb"><img src="assets/archive-09.jpg" alt="" onerror="this.remove()"></div>
+        <figcaption><p>Project Name [2026]</p><p>Design Direction</p></figcaption>
+      </figure>
+      <figure class="item" data-cat="art photo" data-year="2026">
+        <div class="thumb"><img src="assets/archive-10.jpg" alt="" onerror="this.remove()"></div>
+        <figcaption><p>Project Name [2026]</p><p>Art Direction<br>Photography</p></figcaption>
+      </figure>
+      <figure class="item" data-cat="photo creative" data-year="2026">
+        <div class="thumb"><img src="assets/archive-11.jpg" alt="" onerror="this.remove()"></div>
+        <figcaption><p>Project Name [2026]</p><p>Photography<br>Creative Direction</p></figcaption>
+      </figure>
+      <figure class="item" data-cat="creative" data-year="2025">
+        <div class="thumb"><img src="assets/archive-12.jpg" alt="" onerror="this.remove()"></div>
+        <figcaption><p>Project Name [2025]</p><p>Creative Direction</p></figcaption>
+      </figure>
+      <figure class="item" data-cat="design art" data-year="2025">
+        <div class="thumb"><img src="assets/archive-13.jpg" alt="" onerror="this.remove()"></div>
+        <figcaption><p>Project Name [2025]</p><p>Design Direction<br>Art Direction</p></figcaption>
+      </figure>
+      <figure class="item" data-cat="art photo" data-year="2025">
+        <div class="thumb"><img src="assets/archive-14.jpg" alt="" onerror="this.remove()"></div>
+        <figcaption><p>Project Name [2025]</p><p>Art Direction<br>Photography</p></figcaption>
+      </figure>
+      <figure class="item" data-cat="photo" data-year="2024">
+        <div class="thumb"><img src="assets/archive-15.jpg" alt="" onerror="this.remove()"></div>
+        <figcaption><p>Project Name [2024]</p><p>Photography</p></figcaption>
+      </figure>
+      <figure class="item" data-cat="creative design" data-year="2024">
+        <div class="thumb"><img src="assets/archive-16.jpg" alt="" onerror="this.remove()"></div>
+        <figcaption><p>Project Name [2024]</p><p>Creative Direction<br>Design Direction</p></figcaption>
+      </figure>
+      <figure class="item" data-cat="design art" data-year="2024">
+        <div class="thumb"><img src="assets/archive-17.jpg" alt="" onerror="this.remove()"></div>
+        <figcaption><p>Project Name [2024]</p><p>Design Direction<br>Art Direction</p></figcaption>
+      </figure>
+      <figure class="item" data-cat="art" data-year="2026">
+        <div class="thumb"><img src="assets/archive-18.jpg" alt="" onerror="this.remove()"></div>
+        <figcaption><p>Project Name [2026]</p><p>Art Direction</p></figcaption>
+      </figure>
+      <figure class="item" data-cat="photo creative" data-year="2026">
+        <div class="thumb"><img src="assets/archive-19.jpg" alt="" onerror="this.remove()"></div>
+        <figcaption><p>Project Name [2026]</p><p>Photography<br>Creative Direction</p></figcaption>
+      </figure>
+      <figure class="item" data-cat="creative design" data-year="2026">
+        <div class="thumb"><img src="assets/archive-20.jpg" alt="" onerror="this.remove()"></div>
+        <figcaption><p>Project Name [2026]</p><p>Creative Direction<br>Design Direction</p></figcaption>
+      </figure>
+      <figure class="item" data-cat="design" data-year="2025">
+        <div class="thumb"><img src="assets/archive-21.jpg" alt="" onerror="this.remove()"></div>
+        <figcaption><p>Project Name [2025]</p><p>Design Direction</p></figcaption>
+      </figure>
+      <figure class="item" data-cat="art photo" data-year="2025">
+        <div class="thumb"><img src="assets/archive-22.jpg" alt="" onerror="this.remove()"></div>
+        <figcaption><p>Project Name [2025]</p><p>Art Direction<br>Photography</p></figcaption>
+      </figure>
+      <figure class="item" data-cat="photo creative" data-year="2025">
+        <div class="thumb"><img src="assets/archive-23.jpg" alt="" onerror="this.remove()"></div>
+        <figcaption><p>Project Name [2025]</p><p>Photography<br>Creative Direction</p></figcaption>
+      </figure>
+      <figure class="item" data-cat="creative" data-year="2024">
+        <div class="thumb"><img src="assets/archive-24.jpg" alt="" onerror="this.remove()"></div>
+        <figcaption><p>Project Name [2024]</p><p>Creative Direction</p></figcaption>
+      </figure>
+      </div>
+    </div>
   </section>
 
    <!-- WORKS page: scroll down for the next project, sideways within a project -->
@@ -108,7 +212,7 @@
       <!-- Xuc Xac: add more <figure class="panel"> lines to make this row longer -->
       <article class="project">
         <div class="meta">
-          <span class="m1">Xuc Xac</span><span class="m2">Identity</span>
+          <span class="m1">Xúc Xắc</span><span class="m2">Identity</span>
           <a class="more" href="#/works/info/xucxac">More Info!</a>
         </div>
         <div class="row">
