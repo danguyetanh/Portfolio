@@ -16,7 +16,7 @@
     <!-- ASSET: assets/logooriginal.png -->
     <img src="assets/logooriginal.png" alt="Anh" class="logo-img">
     <!-- hover state -->
-    <img src="assets/logodots.png" alt="" class="logo-dots" style="left:-4.6%;top:-20.1%;width:110.8%">
+    <img src="assets/logodots.png" alt="" class="logo-dots" style="left:-1.28%;top:9.71%;width:101.3%">
   </a>
   <nav class="nav" aria-label="Primary">
     <a href="#/works" data-nav="works"    class="wig">Works<img class="play" src="assets/worksplay.png" alt="" style="width:104.5%;left:-4.5%;translate:0 -36.9%"></a>
@@ -29,6 +29,7 @@
 <section class="view" data-view="home" aria-label="Home">
   <p class="intro" id="intro">Angie Ngo is a <span class="wig">visual designer</span> currently<br>based in Brooklyn, New York City.</p>
 
+  <div class="stage">
   <!--Blur Objects and Clear objects in landing screen-->
   <div class="stk" style="left:2.8%;  top:65.4%; width:22%;"   data-hover="1"><img class="a" src="assets/abcblur.svg"><img class="b" src="assets/abcclear.png"></div>
   <div class="stk" style="left:23.3%; top:49.1%; width:12.7%;" data-hover="1"><img class="a" src="assets/pinkinnkblur.svg"><img class="b" src="assets/pinkinkclear.png"></div>
@@ -54,6 +55,7 @@
     <span class="num" style="left:94.7%; top:33.2%; background-image:url(assets/ellipse-180.svg)">9</span>
     <span class="num" style="left:96.2%; top:49.9%; background-image:url(assets/ellipse-181.svg)">10</span>
     <span class="num" style="left:87.3%; top:81.2%; background-image:url(assets/ellipse-182.svg)">11</span>
+  </div>
 
     <div class="glow"></div>
   </section>
@@ -99,59 +101,69 @@
     <p class="soon">Archives are on the way.</p>
   </section>
 
-   <!-- WORKS page -->
+   <!-- WORKS page: scroll down for the next project, sideways within a project -->
   <section class="view" data-view="works" aria-label="Works">
-    <div class="rail" id="rail">
-      <div class="track">
+    <div class="projects" id="projects">
 
-        <div class="group first">
-          <div class="meta">
-            <span class="m1">Xuc Xac</span><span class="m2">Identity</span>
-            <a class="more" href="#/works/info">More Info!</a>
-          </div>
-          <div class="pair">
-            <figure class="panel"><img src="assets/xucxacmapp.png" alt="Xuc Xac Map"></figure>
-            <figure class="panel"><img src="assets/xucxacticketmockup.png"   alt="Xuc Xac Ticket Mockup"></figure>
-          </div>
+      <!-- Xuc Xac: add more <figure class="panel"> lines to make this row longer -->
+      <article class="project">
+        <div class="meta">
+          <span class="m1">Xuc Xac</span><span class="m2">Identity</span>
+          <a class="more" href="#/works/info/xucxac">More Info!</a>
         </div>
-
-        <figure class="panel"><img src="assets/xucxacbrochure.png"  alt="Xuc Xac Brochure"></figure>
-        <figure class="panel"><video src="assets/xucxacweb.mov" autoplay muted loop playsinline></video></figure>
-        <figure class="panel"><img src="assets/xucxac.gif"  alt="Xuc Xac Poster"></figure>
-        <figure class="panel"><img src="assets/xucxacbrochurefront.png" alt="Xuc Xac brochure front"></figure>
-        <figure class="panel"><img src="assets/xucxacbrochure2.jpg" alt="Xuc Xac brochure page"></figure>
-
-        <div class="group">
-          <div class="meta"><span class="m1">A to Zoom!</span><span class="m2">Book</span></div>
-          <div class="pair">
-            <figure class="panel"><img src="assets/abcbook.png" alt="A to Zoom! book"></figure>
-            <figure class="panel"><img src="assets/ABC_XYZ.gif" alt="A to Zoom! animation"></figure>
-          </div>
+        <div class="row">
+          <figure class="panel"><img src="assets/xucxacmapp.png" alt="Xuc Xac 1"></figure>
+          <figure class="panel"><img src="assets/xucxacticketmockup.png" alt="Xuc Xac 2"></figure>
+          <figure class="panel"><img src="assets/xucxacbrochure.png" alt="Xuc Xac 3"></figure>
+          <figure class="panel"><video src="assets/xucxacweb.mov" autoplay muted loop playsinline></video></figure>
+          <figure class="panel"><img src="assets/xucxac.gif" alt="Xuc Xac 5"></figure>
+          <figure class="panel"><img src="assets/xucxacbrochurefront.png" alt="Xuc Xac 6"></figure>
+          <figure class="panel"><img src="assets/xucxacbrochure2.jpg" alt="Xuc Xac 7"></figure>
         </div>
-        <div class="group">
-          <div class="meta"><span class="m1">I'm Seeing Things</span><span class="m2">Project</span></div>
-          <div class="pair">
-            <figure class="panel"><img src="assets/imseeingthingslandpage.png" alt="I'm Seeing Things"></figure>
-          </div>
-        </div>
+      </article>
 
-      </div>
+      <!-- A to Zoom!: add more <figure class="panel"> lines to make this row longer -->
+      <article class="project">
+        <div class="meta">
+          <span class="m1">A to Zoom!</span><span class="m2">Book</span>
+          <a class="more" href="#/works/info/atozoom">More Info!</a>
+        </div>
+        <div class="row">
+          <figure class="panel"><img src="assets/abcbook.png" alt="A to Zoom! 1"></figure>
+          <figure class="panel"><img src="assets/ABC_XYZ.gif" alt="A to Zoom! 2"></figure>
+        </div>
+      </article>
+
+      <!-- I'm Seeing Things: add more <figure class="panel"> lines to make this row longer -->
+      <article class="project">
+        <div class="meta">
+          <span class="m1">I'm Seeing Things</span><span class="m2">Project</span>
+          <a class="more" href="#/works/info/seeingthings">More Info!</a>
+        </div>
+        <div class="row">
+          <figure class="panel"><img src="assets/imseeingthingslandpage.png" alt="I'm Seeing Things 1"></figure>
+        </div>
+      </article>
+
     </div>
-    <div class="dim"></div>
   </section>
 
 </main>
-<!-- ============================ "More Info!" page (Figma frame "MacBook Pro 14" - 8") ============================
-     Slides up over Works; "Close" slides it back down. The header stays put. -->
-<aside class="info" id="info" aria-label="Xuc Xac, more info" aria-hidden="true">
-  <div class="meta">
-    <span class="m1">XucXac</span><span class="m2">Identity</span>
-    <a class="more" href="#/works">Close</a>
-  </div>
-  <div class="rule"></div>
-  <div class="say-wrap">
+<!-- "More Info!" panel. To edit a project's text, find its data-project block below. -->
+<aside class="info" id="info" aria-label="Project info" aria-hidden="true">
+  <a class="more close" href="#/works">Close</a>
+
+  <div class="say-wrap" data-project="xucxac">
     <p class="big">“Xuc Xac” is a speculative society inspired by dice, blind box culture, and systems of chance, where playful visuals and promises of endless opportunity disguise an oppressive world governed by probability, manufactured illusion, and hidden structures of inequality and control.</p>
     <p class="tools">Tools and skills: Figma, Adobe Photoshop,<br>GifMaker, Hand-drawn Illustrations</p>
+  </div>
+  <div class="say-wrap" data-project="atozoom">
+    <p class="big">Placeholder description for A to Zoom!. Replace this with a few sentences about the project.</p>
+    <p class="tools">Tools and skills: add your tools here</p>
+  </div>
+  <div class="say-wrap" data-project="seeingthings">
+    <p class="big">Placeholder description for I'm Seeing Things. Replace this with a few sentences about the project.</p>
+    <p class="tools">Tools and skills: add your tools here</p>
   </div>
 </aside>
 

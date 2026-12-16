@@ -39,43 +39,38 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 .nav a:nth-child(3){left:92.4vw}
 
 /* hover effect for text: pink, letters jump to different sizes/baselines */
-.wig{filter:blur(.08em)}                      /* blurry by default (bigger number = blurrier) */
-.wig:hover,.wig:focus-visible{filter:none}    /* instantly clear, same size and place */
 .more:hover{color:var(--pink)}
 /* nav hover: the typed word is swapped for the playful PNG, instantly */
 .nav .play{position:absolute;top:50%;max-width:none;height:auto;visibility:hidden;pointer-events:none}
 .nav a:hover,.nav a:focus-visible{color:transparent}
 .nav a:hover .play,.nav a:focus-visible .play{visibility:visible}
-/* used only when PNG exports exist in assets/ */
-.wig.png{filter:none;position:relative;color:transparent}
-span.wig.png{display:inline-block}
-.nav a.wig.png{position:absolute}
-.wig.png img{position:absolute;max-width:none;height:auto;pointer-events:none}
-.wig.png .clear,.wig.png:hover .soft{visibility:hidden}
-.wig.png:hover .clear{visibility:visible}
-
 /* ---------- VIEWS (cross-dissolve) ---------- */
 .view{position:fixed;inset:0;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s .5s;overflow:hidden}
 .view.on{opacity:1;visibility:visible;transition-delay:0s}
 
-.glow{position:absolute;left:0;right:0;bottom:0;height:7vh;pointer-events:none;
-  background:linear-gradient(to top,#f853a5 0,#f95fae 40%,rgba(255,150,205,.45) 66%,rgba(255,255,255,0) 100%)}
-
 /* About appears instantly */
 body[data-page="about"] .view{transition:none}
 
+/* soft pink fade along the bottom */
+.glow{position:absolute;left:0;right:0;bottom:0;height:13vh;pointer-events:none;
+  background:linear-gradient(to top,
+    rgba(248,83,165,1) 0%,rgba(248,83,165,.94) 12%,rgba(248,83,165,.83) 24%,rgba(248,83,165,.68) 36%,
+    rgba(248,83,165,.50) 48%,rgba(248,83,165,.33) 60%,rgba(248,83,165,.19) 72%,rgba(248,83,165,.08) 84%,
+    rgba(248,83,165,.02) 93%,rgba(248,83,165,0) 100%)}
+
 /* ---------- HOME ---------- */
+.stage{position:absolute;inset:0;transform-origin:0 0}
 .intro{position:absolute;left:22.2vw;top:4.35vw;margin:0;font:400 .86vw/1.45 var(--slab);z-index:5;padding:.6vw 1vw .6vw 0}
 .stk{position:absolute}
 .stk img{width:100%;height:auto}
 .stk .b{position:absolute;left:0;top:0;max-width:none;opacity:0}
 .stk.hov .b{opacity:1}
 .stk.hov[data-hover] .a{opacity:0}
-.num{position:absolute;width:2.5vw;aspect-ratio:1;translate:-50% -50%;background-position:center;background-size:100% 100%;
-  display:grid;place-items:center;font:400 1.2vw/1 var(--slab);color:#333;z-index:6;pointer-events:none}
+.num{position:absolute;width:1.8vw;aspect-ratio:1;translate:-50% -50%;background-position:center;background-size:100% 100%;
+  display:grid;place-items:center;font:400 1.05vw/1 var(--slab);color:#333;z-index:6;pointer-events:none}
 
 /* ---------- ABOUT ---------- */
-.about{position:absolute;inset:21.5vh 0 0 0;display:grid;grid-template-columns:38.5vw 40vw;column-gap:0;padding-left:3.3vw;overflow:auto;padding-bottom:12vh}
+.about{position:absolute;inset:21.5vh 0 10vh 0;display:grid;grid-template-columns:38.5vw 40vw;column-gap:0;padding-left:3.3vw;overflow:auto;padding-bottom:4vh}
 .about .col{min-width:0;padding-right:1.5vw}
 .about .col+.col{padding-left:0}
 .about h2{margin:1.15em 0 .05em;font:400 1.12vw/1.2 var(--slab);letter-spacing:.02em;text-transform:uppercase;color:var(--pink)}
@@ -88,63 +83,28 @@ body[data-page="about"] .view{transition:none}
 
 .soon{position:absolute;left:0;right:0;top:46vh;text-align:center;font:400 1.1vw var(--slab);color:#777}
 
-/* ---------- WORKS: horizontal gallery ---------- */
-.rail{position:absolute;inset:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;cursor:default}
-.rail::-webkit-scrollbar{display:none}
-.rail.drag{cursor:grabbing}
-.track{--top:max(27vh,13vw);display:flex;align-items:flex-start;gap:1.5vw;height:100%;padding:var(--top) 3.2vw 0;width:max-content}
-.group{position:relative;display:flex}
-.pair{display:flex;gap:1.5vw}
-/* every work has the same height and keeps its own shape, so nothing is cropped */
-.panel{margin:0;flex:none;height:calc(94vh - max(27vh,13vw));border-radius:calc(1.3 * var(--u));overflow:hidden;position:relative;cursor:zoom-in}
-.panel.roll{aspect-ratio:4/3}
-.panel:not(.roll)>img,.panel>video{display:block;height:100%;width:auto;pointer-events:none}
-.panel.dark{background:none}
-.panel.roll>img{width:100%;height:100%;object-fit:cover;pointer-events:none}
-.panel.dark{background:#1a1a1a}
+/* ---------- WORKS: projects stack downwards, each row scrolls sideways ---------- */
+.projects{position:absolute;left:0;right:0;bottom:0;top:max(17vh,11vw);overflow-x:hidden;overflow-y:auto;scrollbar-width:none}
+.projects::-webkit-scrollbar,.row::-webkit-scrollbar{display:none}
+.project{padding:1vh 0 5vh}
+.meta{display:flex;align-items:baseline;font:400 1.4vw/1 var(--slab);padding:0 3.2vw;margin-bottom:1vw}
+.meta .m2{margin-left:2.6vw}
+.meta .more{margin-left:4vw}
+.row{display:flex;gap:1.5vw;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:0 3.2vw}
+.row.drag{cursor:grabbing}
+.panel{margin:0;flex:none;height:calc(92vh - max(17vh,11vw) - 3vw);border-radius:1.3vw;overflow:hidden;cursor:zoom-in}
+.panel>img,.panel>video{display:block;height:100%;width:auto;pointer-events:none}
 
-.meta{position:absolute;font:400 1.4vw/1 var(--slab);display:flex;white-space:nowrap}
-.group .meta{top:-2.3vw;left:0;width:min(100%,62vw);padding:0 1.2vw 0 .2vw}
-.meta .m2{margin-left:calc(2.6 * var(--u))}
-.meta .more{margin-left:auto}
-
-/* pink "Trust the roll." panel (colors sampled from the recording) */
-.roll{background:#fd4b9d;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
-.roll .band{position:absolute;left:0;right:0}
-.roll .y{top:67.9%;height:14.5%;background:#fbd93d}
-.roll .o{top:82.4%;height:5%;background:#877729}
-.roll .g{top:87.4%;bottom:0;background:#134825}
-.roll .arc{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.roll .arc ellipse{fill:none;stroke:#000;stroke-width:1;opacity:0}
-.roll .say{position:absolute;left:0;right:0;top:14%;margin:0;text-align:center;font-size:6.46vw;line-height:1.1;color:#000}
-.roll .say span{position:absolute;left:0;right:0;opacity:0}
-.roll .fall{position:absolute;width:14.6%;left:69%;top:0;opacity:0}
-.roll .peek{position:absolute;width:13.2%;left:42.2%;bottom:0;opacity:0}
-.roll.play .arc ellipse{animation:arc 2.6s ease both}
-.roll.play .fall{animation:fall 1.8s cubic-bezier(.4,.1,.5,1) both}
-.roll.play .peek{animation:peek .01s 1.75s both}
-.roll.play .s1{animation:s1 5.6s 2.3s infinite both}
-.roll.play .s2{animation:s2 5.6s 2.3s infinite both}
-@keyframes arc{0%{opacity:0}10%,70%{opacity:1}100%{opacity:0}}
-@keyframes fall{
-  0%{left:69%;top:0%;opacity:1;rotate:0deg}
-  25%{left:52%;top:21%;rotate:140deg}
-  50%{left:36%;top:49%;rotate:290deg}
-  75%{left:36%;top:70%;rotate:420deg}
-  96%{left:34%;top:86%;opacity:1;rotate:540deg}
-  100%{left:34%;top:86%;opacity:0;rotate:540deg}}
-@keyframes peek{to{opacity:1}}
-@keyframes s1{0%{opacity:0}8%,40%{opacity:1}48%,100%{opacity:0}}
-@keyframes s2{0%,50%{opacity:0}58%,90%{opacity:1}98%,100%{opacity:0}}
+.info-open .meta{visibility:hidden}   /* no project labels peeking above the panel */
 
 /* "MORE INFO": only the pink block and its text slide up; the header stays put */
 .info{--top:max(19vh,12vw);position:fixed;left:0;right:0;top:var(--top);bottom:0;z-index:30;overflow:hidden;
   background:linear-gradient(to bottom,#fdfdfd 0,#fdf2f8 11%,#fcd1e4 22%,#fbaed2 37%,#fa89bd 51%,#f9569f 70%,#f5368a 88%,#f5227c 100%);
   transform:translateY(calc(100% + 1px));visibility:hidden;transition:transform .65s var(--ease),visibility 0s .65s}
 .info.open{transform:none;visibility:visible;transition-delay:0s}
-.info .meta{top:3vh;left:5vw;right:3.6vw}
-.info .rule{position:absolute;left:72vw;right:3.6vw;top:7vh;height:1px;background:rgba(0,0,0,.16)}
-.say-wrap{position:absolute;left:0;right:0;top:14vh;text-align:center;font-family:var(--serif-cond)}
+.info .close{position:absolute;top:3vh;right:3.6vw;font:400 1.4vw/1 var(--slab)}
+.say-wrap{display:none;position:absolute;left:0;right:0;top:14vh;text-align:center;font-family:var(--serif-cond)}
+.say-wrap.show{display:block}
 .say-wrap p{margin:0 auto;line-height:3.2vw}
 .say-wrap .big{width:52vw;font-size:2.65vw}
 .say-wrap .tools{margin-top:3.2vw;font-size:1.95vw}
@@ -153,8 +113,7 @@ body[data-page="about"] .view{transition:none}
 .lb{position:fixed;inset:0;z-index:70;background:#fff;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s .25s;cursor:zoom-out}
 .lb.open{opacity:1;visibility:visible;transition-delay:0s}
 .lb>img,.lb>video{width:96vw;height:92vh;object-fit:contain;display:block}
-.lb .panel.roll{--u:calc(min(92vw,117.33vh) / 60.18);width:calc(60.18 * var(--u));height:calc(45.135 * var(--u));aspect-ratio:auto;cursor:zoom-out}
-.lb .x{position:absolute;top:calc(4.55 * var(--u));right:calc(4 * var(--u));font:400 calc(1.72 * var(--u))/calc(2 * var(--u)) var(--serif-cond);color:#000}
+.lb .x{position:absolute;top:2vh;right:3.6vw;font:400 1.72vw/1 var(--serif-cond);color:#000}
 
 @media (max-width:760px){
   .nav a{font-size:3.6vw}
