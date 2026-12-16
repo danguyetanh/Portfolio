@@ -14,46 +14,70 @@
     console.warn("Image not found:", im.getAttribute("src"), "(check the file name and folder in README.md)");
   }, true);
 
-  /* ---------- logo dots (positions measured from the recording, as fractions of the logo box) ---------- */
-  const DOTS = [[.02,.92],[.27,.18],[.61,.01],[.88,.16],[.39,.80],[.47,.70],[.55,.81],[.68,.73],[.88,.60],[.98,.75]];
-  $$(".logo .dots").forEach(box => {
-    box.innerHTML = DOTS.map(([x, y], i) => `<i style="left:${x * 100}%;top:${y * 100}%"></i>`).join("");
-  });
-
-  /* ---------- text hover: each letter gets its own box with its exact measured width, so the pop on hover
-     (CSS .wig:hover .c) never changes how wide the word is. Widths are in em, so they survive resizing. ---------- */
-  const splitLetters = () => $$(".wig").forEach(el => {
-    if (el.dataset.split || el.children.length) return;
-    const node = el.firstChild;
-    if (!node || node.nodeType !== 3) return;
-    const text = node.textContent, fs = parseFloat(getComputedStyle(el).fontSize);
-    const rng = document.createRange(), frag = document.createDocumentFragment();
-    for (let i = 0; i < text.length; i++) {
-      const ch = text[i];
-      if (/\s/.test(ch)) { frag.appendChild(document.createTextNode(ch)); continue; }
-      rng.setStart(node, i); rng.setEnd(node, i + 1);
-      const w = rng.getBoundingClientRect().width / fs;
-      const s = document.createElement("span");
-      s.className = "c"; s.textContent = ch; s.setAttribute("aria-hidden", "true"); s.style.width = w + "em";
-      frag.appendChild(s);
+  /* ---------- lining up blur and clear images ----------
+     A blurred export has extra empty space around it, which made the clear image look bigger and shifted.
+     This finds the visible shape in both files and lays one exactly over the other. */
+  const load = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+  const ready = img => img.decode ? img.decode().then(() => img) : load(img.src);
+  // Figma SVGs can contain <foreignObject>, which stops the browser from reading their pixels
+  async function readable(img) {
+    if (!/\.svg$/i.test(img.src)) return img;
+    try {
+      const text = (await (await fetch(img.src)).text()).replace(/<foreignObject[\s\S]*?<\/foreignObject>/g, "");
+      return await load(URL.createObjectURL(new Blob([text], { type: "image/svg+xml" })));
+    } catch { return img; }
+  }
+  function shape(img) {
+    const W = img.naturalWidth, H = img.naturalHeight, k = Math.min(1, 800 / Math.max(W, H));
+    const cv = document.createElement("canvas");
+    cv.width = Math.max(1, Math.round(W * k)); cv.height = Math.max(1, Math.round(H * k));
+    const cx = cv.getContext("2d", { willReadFrequently: true });
+    cx.drawImage(img, 0, 0, cv.width, cv.height);
+    const data = cx.getImageData(0, 0, cv.width, cv.height).data;
+    let x0 = cv.width, y0 = cv.height, x1 = 0, y1 = 0;
+    for (let y = 0; y < cv.height; y++) for (let x = 0; x < cv.width; x++) {
+      if (data[(y * cv.width + x) * 4 + 3] < 128) continue;
+      x0 = Math.min(x0, x); x1 = Math.max(x1, x + 1); y0 = Math.min(y0, y); y1 = Math.max(y1, y + 1);
     }
-    el.setAttribute("aria-label", text); el.dataset.split = "1";
-    el.replaceChild(frag, node);
-  });
-  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(splitLetters);
+    if (x1 <= x0) { x0 = y0 = 0; x1 = cv.width; y1 = cv.height; }
+    return { W, H, w: (x1 - x0) / k, h: (y1 - y0) / k, x: (x0 + x1) / 2 / k, y: (y0 + y1) / 2 / k,
+             alpha: (u, v) => data[(Math.floor(v * (cv.height - 1)) * cv.width + Math.floor(u * (cv.width - 1))) * 4 + 3] };
+  }
+  function overlay(base, top, el) {          // position `el` (showing `top`) over `base`
+    const s = (base.w / top.w + base.h / top.h) / 2;
+    el.style.width  = top.W * s / base.W * 100 + "%";
+    el.style.left   = (base.x - top.x * s) / base.W * 100 + "%";
+    el.style.top    = (base.y - top.y * s) / base.H * 100 + "%";
+  }
 
-  /* ---------- stickers: crisp hover image, groups hover together ---------- */
-  const stickers = $$(".stk");
-  stickers.forEach(s => {
-    const b = $(".b", s);
-    if (b) b.addEventListener("error", () => { b.remove(); s.removeAttribute("data-hover"); });
-    const group = s.dataset.group ? stickers.filter(o => o.dataset.group === s.dataset.group) : [s];
-    s.addEventListener("pointerenter", () => group.forEach(o => o.classList.add("hov")));
-    s.addEventListener("pointerleave", () => group.forEach(o => o.classList.remove("hov")));
+  /* ---------- stickers: each one hovers on its own, only over its visible shape ---------- */
+  const home = $('.view[data-view="home"]');
+  const stickers = $$(".stk").map((el, i) => ({ el, z: (+el.style.zIndex || 0) * 100 + i, shape: null }));
+  stickers.sort((p, q) => q.z - p.z);                     // front-most first
+  stickers.forEach(st => {
+    const a = $(".a", st.el), b = $(".b", st.el);
+    ready(a).then(readable).then(img => { st.shape = shape(img); return ready(b); })
+            .then(() => overlay(st.shape, shape(b), b))
+            .catch(() => console.warn("Could not line up", a.getAttribute("src")));
   });
-
-  /* ---------- about: stagger ---------- */
-  $$(".about .col").forEach(col => [...col.children].forEach((c, i) => c.style.setProperty("--i", i)));
+  let hovered = null;
+  const hover = e => {
+    const hit = e && stickers.find(st => {
+      const r = $(".a", st.el).getBoundingClientRect();
+      const u = (e.clientX - r.left) / r.width, v = (e.clientY - r.top) / r.height;
+      return u >= 0 && u <= 1 && v >= 0 && v <= 1 && (!st.shape || st.shape.alpha(u, v) > 60);
+    });
+    const el = hit ? hit.el : null;
+    if (el === hovered) return;
+    if (hovered) hovered.classList.remove("hov");
+    if (el) el.classList.add("hov");
+    hovered = el;
+  };
+  if (home) {
+    home.addEventListener("pointermove", hover);
+    home.addEventListener("pointerdown", hover);
+    home.addEventListener("pointerleave", () => hover(null));
+  }
 
   /* ---------- works gallery ---------- */
   const rail = $("#rail") || stub();
@@ -102,13 +126,16 @@
   lb.className = "lb"; lb.setAttribute("aria-hidden", "true");
   document.body.appendChild(lb);
   const closeLb = () => { lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true"); };
-  lb.addEventListener("click", closeLb);
+  lb.addEventListener("click", e => { if (!e.target.closest("video")) { closeLb(); lb.innerHTML = ""; } });
   rail.addEventListener("click", e => {
     const p = e.target.closest(".panel");
-    if (!p || moved || e.target.closest("a,video")) return;       // ignore the end of a drag
+    if (!p || moved || e.target.closest("a")) return;       // ignore the end of a drag
     lb.innerHTML = "";
     if (p.classList.contains("roll")) {
       const c = p.cloneNode(true); c.removeAttribute("id"); c.classList.add("play"); lb.appendChild(c);
+    } else if (p.querySelector("video")) {
+      const v = document.createElement("video"); v.src = p.querySelector("video").src;
+      v.controls = v.autoplay = v.loop = v.playsInline = true; lb.appendChild(v);
     } else {
       const im = p.querySelector("img"); if (!im) return;
       const big = document.createElement("img"); big.src = im.currentSrc || im.src; big.alt = im.alt; lb.appendChild(big);
@@ -128,6 +155,7 @@
     const open = name === "works" && b === "info";
 
     if (name !== current) {
+      closeLb(); lb.innerHTML = "";
       Object.entries(views).forEach(([k, v]) => v.classList.toggle("on", k === name));
       if (!views[name] && views.home) views.home.classList.add("on");
       if (name === "works") { rail.scrollLeft = 0; target = 0; }
