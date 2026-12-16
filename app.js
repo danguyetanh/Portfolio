@@ -20,7 +20,27 @@
     box.innerHTML = DOTS.map(([x, y], i) => `<i style="left:${x * 100}%;top:${y * 100}%"></i>`).join("");
   });
 
-  /* ---------- text hover: colour only, handled in CSS (.wig:hover). The text itself is never changed. ---------- */
+  /* ---------- text hover: each letter gets its own box with its exact measured width, so the pop on hover
+     (CSS .wig:hover .c) never changes how wide the word is. Widths are in em, so they survive resizing. ---------- */
+  const splitLetters = () => $$(".wig").forEach(el => {
+    if (el.dataset.split || el.children.length) return;
+    const node = el.firstChild;
+    if (!node || node.nodeType !== 3) return;
+    const text = node.textContent, fs = parseFloat(getComputedStyle(el).fontSize);
+    const rng = document.createRange(), frag = document.createDocumentFragment();
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (/\s/.test(ch)) { frag.appendChild(document.createTextNode(ch)); continue; }
+      rng.setStart(node, i); rng.setEnd(node, i + 1);
+      const w = rng.getBoundingClientRect().width / fs;
+      const s = document.createElement("span");
+      s.className = "c"; s.textContent = ch; s.setAttribute("aria-hidden", "true"); s.style.width = w + "em";
+      frag.appendChild(s);
+    }
+    el.setAttribute("aria-label", text); el.dataset.split = "1";
+    el.replaceChild(frag, node);
+  });
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(splitLetters);
 
   /* ---------- stickers: crisp hover image, groups hover together ---------- */
   const stickers = $$(".stk");
@@ -85,7 +105,7 @@
   lb.addEventListener("click", closeLb);
   rail.addEventListener("click", e => {
     const p = e.target.closest(".panel");
-    if (!p || moved || e.target.closest("a")) return;       // ignore the end of a drag
+    if (!p || moved || e.target.closest("a,video")) return;       // ignore the end of a drag
     lb.innerHTML = "";
     if (p.classList.contains("roll")) {
       const c = p.cloneNode(true); c.removeAttribute("id"); c.classList.add("play"); lb.appendChild(c);

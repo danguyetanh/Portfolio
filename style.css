@@ -52,8 +52,8 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 .intro{position:absolute;left:22.2vw;top:4.35vw;margin:0;font:400 .86vw/1.45 var(--slab);z-index:5;padding:.6vw 1vw .6vw 0}
 .stk{position:absolute}
 .stk img{width:100%;height:auto}
-.stk .b{position:absolute;inset:0;opacity:0;transition:opacity .2s ease}
-.stk .a{transition:opacity .2s ease}
+.stk .b{position:absolute;inset:0;opacity:0;transition:opacity .5s ease}
+.stk .a{transition:opacity .5s ease}
 .stk.hov .b{opacity:1}
 .stk.hov[data-hover] .a{opacity:0}
 .num{position:absolute;width:1.5vw;aspect-ratio:1;translate:-50% -50%;border:1px solid #3a3a3a;border-radius:50%;
