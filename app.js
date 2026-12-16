@@ -17,17 +17,10 @@
   /* ---------- logo dots (positions measured from the recording, as fractions of the logo box) ---------- */
   const DOTS = [[.02,.92],[.27,.18],[.61,.01],[.88,.16],[.39,.80],[.47,.70],[.55,.81],[.68,.73],[.88,.60],[.98,.75]];
   $$(".logo .dots").forEach(box => {
-    box.innerHTML = DOTS.map(([x, y], i) => `<i style="left:${x * 100}%;top:${y * 100}%;transition-delay:${i * 18}ms"></i>`).join("");
+    box.innerHTML = DOTS.map(([x, y], i) => `<i style="left:${x * 100}%;top:${y * 100}%"></i>`).join("");
   });
 
-  /* ---------- text hover: wrap letters, give each a fixed "jump" ---------- */
-  const SC = [1.28, .84, 1.12, .9, 1.2, .86, 1.1], YY = [-.12, .1, -.06, .12, -.1, .08, -.04], RR = [-6, 4, -3, 5, -5, 3, -2];
-  $$(".wig").forEach(el => {
-    const txt = el.textContent;
-    el.setAttribute("aria-label", txt);
-    el.innerHTML = [...txt].map((ch, i) => ch === " " ? " " :
-      `<span class="c" aria-hidden="true" style="--s:${SC[i % 7]};--y:${YY[i % 7]}em;--r:${RR[i % 7]}deg">${ch}</span>`).join("");
-  });
+  /* ---------- text hover: colour only, handled in CSS (.wig:hover). The text itself is never changed. ---------- */
 
   /* ---------- stickers: crisp hover image, groups hover together ---------- */
   const stickers = $$(".stk");
@@ -73,7 +66,7 @@
     if (current !== "works") return;
     if (e.key === "ArrowRight") { target = Math.min(rail.scrollWidth, rail.scrollLeft + innerWidth * .6); if (!raf) raf = requestAnimationFrame(loop); }
     if (e.key === "ArrowLeft")  { target = Math.max(0, rail.scrollLeft - innerWidth * .6); if (!raf) raf = requestAnimationFrame(loop); }
-    if (e.key === "Escape") location.hash = "#/works";
+    if (e.key === "Escape") { if (lb.classList.contains("open")) closeLb(); else location.hash = "#/works"; }
   });
 
   // pink panel: restart the dice animation every time at least half of it is on screen
@@ -82,6 +75,27 @@
     if (en.intersectionRatio > .5) { roll.classList.remove("play"); void roll.offsetWidth; roll.classList.add("play"); }
     else roll.classList.remove("play");
   }, { root: rail, threshold: [0, .5] }).observe(roll);
+
+
+  /* ---------- full-screen viewer: click a work to see it big ---------- */
+  const lb = document.createElement("div");
+  lb.className = "lb"; lb.setAttribute("aria-hidden", "true");
+  document.body.appendChild(lb);
+  const closeLb = () => { lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true"); };
+  lb.addEventListener("click", closeLb);
+  rail.addEventListener("click", e => {
+    const p = e.target.closest(".panel");
+    if (!p || moved || e.target.closest("a")) return;       // ignore the end of a drag
+    lb.innerHTML = "";
+    if (p.classList.contains("roll")) {
+      const c = p.cloneNode(true); c.removeAttribute("id"); c.classList.add("play"); lb.appendChild(c);
+    } else {
+      const im = p.querySelector("img"); if (!im) return;
+      const big = document.createElement("img"); big.src = im.currentSrc || im.src; big.alt = im.alt; lb.appendChild(big);
+    }
+    const x = document.createElement("span"); x.className = "x"; x.textContent = "Close"; lb.appendChild(x);
+    lb.classList.add("open"); lb.setAttribute("aria-hidden", "false");
+  });
 
   /* ---------- router ---------- */
   const views = Object.fromEntries($$(".view").map(v => [v.dataset.view, v]));
