@@ -5,7 +5,6 @@
   let current = null;                       // which page is showing (declared first so nothing reads it too early)
   const stub = () => document.createElement("div");  // stands in for any section your HTML does not have
 
-  /* ---------- missing-image helper: tries other file types for the logo, and tells you in the console ---------- */
   addEventListener("error", e => {
     const im = e.target;
     if (!im || im.tagName !== "IMG") return;
@@ -14,9 +13,7 @@
     console.warn("Image not found:", im.getAttribute("src"), "(check the file name and folder in README.md)");
   }, true);
 
-  /* ---------- lining up blur and clear images ----------
-     A blurred export has extra empty space around it, which made the clear image look bigger and shifted.
-     This finds the visible shape in both files and lays one exactly over the other. */
+  /* lining up blur and clear images */
   const load = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
   const ready = img => img.decode ? img.decode().then(() => img) : load(img.src);
   // Figma SVGs can contain <foreignObject>, which stops the browser from reading their pixels
@@ -95,7 +92,7 @@
   $$(".stage img").forEach(i => i.addEventListener("load", fitStage));
   fitStage();
 
-  /* ---------- works: the labels span exactly the width of the first picture ---------- */
+  /* ---------- works labels spacing ---------- */
   function fitLabels() {
     $$(".project").forEach(p => {
       const first = $(".panel", p), meta = $(".meta", p);
@@ -163,6 +160,98 @@
     $(".grid").classList.toggle("scroll", picked.mode === "scroll");
   }));
 
+    /* ---------- archives: endless moving carousel ---------- */
+  const track = $(".archive .grid");
+  if (track) {
+    const first = $(".item", track);
+    const copies = $$(".item", track).map(it => track.appendChild(it.cloneNode(true)));
+    let pos = 0, last = 0, pauseUntil = 0;
+    const pause = () => pauseUntil = performance.now() + 2000;   // rests 2 seconds after you scroll
+    ["pointerdown", "touchstart", "touchmove"].forEach(n => track.addEventListener(n, pause, { passive: true }));
+    track.addEventListener("wheel", e => {
+      pause();
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { e.preventDefault(); track.scrollLeft += e.deltaY; }
+      if (track.scrollLeft <= 0) track.scrollLeft += copies[0].offsetLeft - first.offsetLeft;
+    }, { passive: false });
+    const move = now => {
+      const dt = Math.min(now - last, 50), loop = copies[0] ? copies[0].offsetLeft - first.offsetLeft : 0;
+      last = now;
+      if (current === "archives" && loop > 0) {
+        if (Math.abs(track.scrollLeft - pos) > 2) pos = track.scrollLeft;
+        if (now > pauseUntil) { pos += dt * .04; if (pos >= loop) pos -= loop; track.scrollLeft = pos; }   // .04 = speed
+      }
+      requestAnimationFrame(move);
+    };
+    requestAnimationFrame(move);
+  }
+
+    /* ---------- archives: click a picture to see it full screen ---------- */
+  $(".archive .grid")?.addEventListener("click", e => {
+    const im = e.target.closest(".thumb img");
+    if (!im) return;
+    lb.innerHTML = "";
+    const big = document.createElement("img"); big.src = im.src; big.alt = im.alt;
+    const x = document.createElement("span"); x.className = "x"; x.textContent = "Close";
+    lb.append(big, x);
+    lb.classList.add("open"); lb.setAttribute("aria-hidden", "false");
+  });
+  addEventListener("keydown", e => { if (e.key === "Escape" && current === "archives") closeLb(); });
+
+    /* ---------- nav hover words: all three use the Archives picture's scale, centred on the typed word ---------- */
+  const plays = $$(".nav .play");
+  async function fitPlays() {
+    const ref = plays.find(p => /archives/i.test(p.src));
+    if (!ref) return;
+    const info = await Promise.all(plays.map(p => ready(p).then(shape)));
+    const link = p => p.parentElement, fs = p => parseFloat(getComputedStyle(link(p)).fontSize);
+    const k = link(ref).offsetWidth / fs(ref) / info[plays.indexOf(ref)].w;        // em per picture pixel
+    plays.forEach((p, i) => {
+      const s = info[i], f = fs(p), mid = link(p).offsetWidth / f / 2;
+      p.style.width = s.W * k + "em";
+      p.style.left = mid - s.x * k + "em";
+      p.style.top = .432 - s.y * k + "em";                                          // .432em = middle of the capital letters
+      p.style.translate = "none";
+    });
+  }
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(fitPlays);
+
+    /* ---------- project labels: hover swaps the typed text for assets/play-<text>.png ----------
+     File names are the text in lowercase with no spaces or symbols: play-xucxac.png, play-identity.png,
+     play-moreinfo.png, play-atozoom.png ... Until a file exists the text just turns pink. */
+  const slug = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  const labs = $$(".meta .m1, .meta .m2, .meta .more");
+  const cache = {};
+  const labShape = src => cache[src] || (cache[src] = load(src).then(img => ({ img, s: shape(img) })).catch(() => null));
+  const capMid = el => {                                   // middle of the capital letters, measured from the top of the text box, in em
+    const cs = getComputedStyle(el), f = parseFloat(cs.fontSize), m = document.createElement("canvas").getContext("2d");
+    m.font = `${cs.fontWeight} ${f}px ${cs.fontFamily}`;
+    const t = m.measureText("H"), lh = parseFloat(cs.lineHeight) || f * 1.2;
+    return ((lh - (t.fontBoundingBoxAscent + t.fontBoundingBoxDescent)) / 2 + t.fontBoundingBoxAscent - t.actualBoundingBoxAscent / 2) / f;
+  };
+  async function fitLabels2() {
+    const found = [];
+    for (const el of labs) {
+      const hit = await labShape(`assets/play-${slug(el.textContent)}.png`);
+      if (hit) found.push({ el, ...hit });
+    }
+    if (!found.length) return;
+    const ref = found.find(x => /moreinfo/.test(x.img.src)) || found[0];     // everything uses the "More Info!" picture's scale
+    const em = el => parseFloat(getComputedStyle(el).fontSize);
+    const box = el => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect(); };
+    const k = box(ref.el).width / em(ref.el) / ref.s.w;
+    found.forEach(({ el, img, s }) => {
+      const f = em(el), b = box(el), left = (b.left - el.getBoundingClientRect().left) / f;
+      let p = $(".play", el);
+      if (!p) { p = img.cloneNode(); p.className = "play"; p.alt = ""; el.appendChild(p); el.classList.add("has-play"); el.setAttribute("aria-label", el.textContent); }
+      p.style.width = s.W * k + "em";
+      p.style.left = left + b.width / f / 2 - s.x * k + "em";
+      p.style.top = capMid(el) - s.y * k + "em";
+    });
+  }
+  labs.forEach(el => el.classList.add("lab"));
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(fitLabels2);
+  addEventListener("resize", fitLabels2);
+  
   /* ---------- router ---------- */
   const views = Object.fromEntries($$(".view").map(v => [v.dataset.view, v]));
   const info = $("#info") || stub();
