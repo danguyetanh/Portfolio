@@ -124,7 +124,7 @@ body[data-page="about"] .view{transition:none}
 .say-wrap .tools{margin-top:3.2vw;font-size:1.95vw}
 
 /* full-screen viewer for a work */
-.lb{position:fixed;inset:0;z-index:70;background:#fff;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s .25s;cursor:zoom-out}
+.lb{position:fixed;inset:0;z-index:70;background:#ffffff;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s .25s;cursor:zoom-out}
 .lb.open{opacity:1;visibility:visible;transition-delay:0s}
 .lb>img,.lb>video{width:96vw;height:92vh;object-fit:contain;display:block}
 .lb .x{position:absolute;top:2vh;right:3.6vw;font:400 1.72vw/1 var(--serif-cond);color:#000}
