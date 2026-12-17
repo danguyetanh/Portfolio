@@ -73,10 +73,10 @@ body[data-page="about"] .view{transition:none}
 .about{position:absolute;inset:21.5vh 0 10vh 0;display:grid;grid-template-columns:38.5vw 40vw;column-gap:0;padding-left:3.3vw;overflow:auto;padding-bottom:4vh}
 .about .col{min-width:0;padding-right:1.5vw}
 .about .col+.col{padding-left:0}
-.about h2{margin:1.15em 0 .05em;font:400 1.4vw/1.2 var(--slab);letter-spacing:.02em;text-transform:uppercase;color:var(--pink)}
+.about h2{margin:1em 0 .05em;font:400 1.12vw/1.2 var(--slab);letter-spacing:.02em;text-transform:uppercase;color:var(--pink)}
 .about h2:first-child{margin-top:0}
 .about h2.gap{margin-top:1.5em}
-.about p,.about li{font:400 1.15vw/1.5 var(--slab);margin:0}
+.about p,.about li{font:400 .9vw/1.5 var(--slab);margin:0}
 .about ul{list-style:none;margin:0;padding:0}
 .about ul li{padding-left:.2vw}
 .about .aside{margin-top:1.45em}
