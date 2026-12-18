@@ -133,3 +133,18 @@ body[data-page="about"] .view{transition:none}
 .meta .lab.has-play:hover{color:transparent}
 .meta .lab .play{position:absolute;max-width:none;height:auto;visibility:hidden;pointer-events:none}
 .meta .lab.has-play:hover .play{visibility:visible}
+
+/* ---------- vertical scroll option (button top right on Works and Archives) ---------- */
+.vmode{position:absolute;right:4vw;top:8.2vw;z-index:5;background:none;border:0;padding:0;font:700 max(10px,.85vw)/1 var(--slab);color:inherit;cursor:pointer}
+.vmode:hover{color:var(--pink)}
+.info-open .vmode{visibility:hidden}
+/* Works, vertical: every picture of a project stacks under its labels */
+.vlayout .row{flex-direction:column;align-items:flex-start;overflow:visible;gap:2vw}
+.vlayout .panel{width:58vw;height:auto}
+.vlayout .panel>img,.vlayout .panel>video{width:100%;height:auto}
+.vlayout .project{padding-bottom:8vh}
+/* Archives, vertical: one picture per row, caption underneath */
+.vlayout .archive{align-items:flex-start}
+.vlayout .grid{flex-direction:column;align-items:center;height:100%;overflow-x:hidden;overflow-y:auto;gap:6vh;padding-bottom:8vh}
+.vlayout .thumb img{height:auto;width:auto;max-width:44vw;max-height:72vh}
+.vlayout .item.dup{display:none}

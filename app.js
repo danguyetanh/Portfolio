@@ -164,11 +164,12 @@
   const track = $(".archive .grid");
   if (track) {
     const first = $(".item", track);
-    const copies = $$(".item", track).map(it => track.appendChild(it.cloneNode(true)));
+    const copies = $$(".item", track).map(it => { const c = it.cloneNode(true); c.classList.add("dup"); return track.appendChild(c); });
     let pos = 0, last = 0, pauseUntil = 0;
     const pause = () => pauseUntil = performance.now() + 2000;   // rests 2 seconds after you scroll
     ["pointerdown", "touchstart", "touchmove"].forEach(n => track.addEventListener(n, pause, { passive: true }));
     track.addEventListener("wheel", e => {
+      if (document.body.classList.contains("vlayout")) return;     // vertical mode scrolls normally
       pause();
       if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { e.preventDefault(); track.scrollLeft += e.deltaY; }
       if (track.scrollLeft <= 0) track.scrollLeft += copies[0].offsetLeft - first.offsetLeft;
@@ -251,7 +252,15 @@
   labs.forEach(el => el.classList.add("lab"));
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(fitLabels2);
   addEventListener("resize", fitLabels2);
-  
+
+    /* ---------- Works and Archives: horizontal / vertical scroll switch ---------- */
+  $$(".vmode").forEach(b => b.addEventListener("click", () => {
+    const on = document.body.classList.toggle("vlayout");
+    $$(".vmode").forEach(x => x.textContent = on ? "Scroll: Vertical" : "Scroll: Horizontal");
+    $$(".row, .archive .grid, .projects").forEach(el => { el.scrollLeft = 0; el.scrollTop = 0; });
+    fitLabels();
+  }));
+
   /* ---------- router ---------- */
   const views = Object.fromEntries($$(".view").map(v => [v.dataset.view, v]));
   const info = $("#info") || stub();
