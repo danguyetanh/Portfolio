@@ -232,14 +232,14 @@
   async function fitLabels2() {
     const found = [];
     for (const el of labs) {
-      const hit = await labShape(`assets/play-${slug(el.textContent)}.png`);
+      const hit = await labShape(`assets/play-${slug(el.textContent)}.png`) || await labShape(`assets/play-${slug(el.textContent)}.svg`);
       if (hit) found.push({ el, ...hit });
     }
     if (!found.length) return;
     const ref = found.find(x => /moreinfo/.test(x.img.src)) || found[0];     // everything uses the "More Info!" picture's scale
     const em = el => parseFloat(getComputedStyle(el).fontSize);
     const box = el => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect(); };
-    const k = box(ref.el).width / em(ref.el) / ref.s.w;
+    const k = box(ref.el).width / em(ref.el) / ref.s.w * 1.2; 
     found.forEach(({ el, img, s }) => {
       const f = em(el), b = box(el), left = (b.left - el.getBoundingClientRect().left) / f;
       let p = $(".play", el);
