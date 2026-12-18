@@ -148,3 +148,54 @@ body[data-page="about"] .view{transition:none}
 .vlayout .grid{flex-direction:column;align-items:center;height:100%;overflow-x:hidden;overflow-y:auto;gap:6vh;padding-bottom:8vh}
 .vlayout .thumb img{height:auto;width:auto;max-width:44vw;max-height:72vh}
 .vlayout .item.dup{display:none}
+
+/* ================= PHONES (screens up to 760px wide) ================= */
+@media (max-width:760px){
+  /* header */
+  .head{height:24vw}
+  .logo{left:5vw;top:5vw;width:34vw}
+  .nav{top:7vw;right:5vw;gap:5vw}
+  .nav a{font-size:4vw;line-height:5vw}
+
+  /* landing page */
+  .intro{left:5vw;top:22vw;font-size:3.3vw;line-height:1.45;padding:0}
+  .num{width:5vw;font-size:2.6vw}
+
+  /* about: one column, scrolls */
+  .about{inset:30vw 0 0 0;display:block;padding:0 5vw 10vh;overflow-y:auto}
+  .about .col{padding-right:0}
+  .about .col+.col{margin-top:1.4em}
+  .about h2{font-size:3.8vw;margin:1.4em 0 .2em}
+  .about h2:first-child{margin-top:0}
+  .about p,.about li{font-size:3.6vw;line-height:1.5}
+
+  /* works */
+  .projects{top:32vw}
+  .meta{width:auto!important;flex-wrap:wrap;row-gap:1.5vw;margin:0 5vw 2vw 5vw;font-size:3.5vw}
+  .meta .m1{min-width:0;margin:0 4vw 0 0}
+  .meta .m2{margin-left:0}
+  .meta .more{margin:0 0 0 auto}
+  .row{gap:3vw;padding:0 5vw}
+  .panel{height:68vw;border-radius:3vw}
+  .project{padding-bottom:9vw}
+  .vmode{top:25vw;right:5vw;font-size:3.2vw}
+  .vlayout .row{gap:3vw}
+  .vlayout .panel{width:90vw;height:auto}
+
+  /* archives */
+  .archive{top:32vw;font-size:10px}
+  .thumb img{height:44dvh}
+  .thumb:empty{width:35dvh;height:44dvh}
+  .vlayout .thumb img{max-width:86vw;max-height:70dvh}
+
+  /* more info */
+  .info{--top:32vw}
+  .info .close{top:5vw;right:5vw;font-size:3.5vw}
+  .say-wrap{top:15vw}
+  .say-wrap p{line-height:6.2vw}
+  .say-wrap .big{width:86vw;font-size:5vw}
+  .say-wrap .tools{margin-top:6vw;font-size:4vw;line-height:5.4vw}
+
+  /* full-screen viewer */
+  .lb .x{top:5vw;right:5vw;font-size:4vw}
+}
